@@ -18,7 +18,7 @@ test-cover: ## run all tests with code coverage
 
 test-latest-deps: ## run all tests with latest dependencies
 	@echo "+ $@"
-	go test -modfile .github/latest-deps/go.mod -race -p 8 -parallel 8 -timeout 1m ./...
+	go test -modfile .latest-deps/go.mod -race -p 8 -parallel 8 -timeout 1m ./...
 .PHONY: test
 
 lint: build-docker-dev ## run linter
@@ -42,9 +42,9 @@ _lint-latest:
 
 apply-latest-deps:
 	@echo "+ $@"
-	cp .github/latest-deps/go.mod go.mod
-	cp .github/latest-deps/go.sum go.sum
-	tail -n +6 .github/latest-deps/.golangci.yml >> .golangci.yml
+	cp .latest-deps/go.mod go.mod
+	cp .latest-deps/go.sum go.sum
+	tail -n +6 .latest-deps/.golangci.yml >> .golangci.yml
 .PHONY: apply-latest-deps
 
 bash: build-docker-dev ## run bash inside container for development
@@ -54,24 +54,24 @@ bash: build-docker-dev ## run bash inside container for development
  endif
 .PHONY: bash
 
-IMPORTS = find . -name '*.go' -not -path './.github/*' -exec sed -e '/^import (/,/^)/!d' {} + | sed -e '/\./!d' | grep -v "`head -n 1 go.mod | sed -e 's/module //'`" | sed -E -e 's/\t(.+ )?"/\t_ "/' | sort | uniq | xargs -0 printf 'package imports\n\nimport (\n%s)\n'
+IMPORTS = find . -name '*.go' -not -path './.latest-deps/*' -exec sed -e '/^import (/,/^)/!d' {} + | sed -e '/\./!d' | grep -v "`head -n 1 go.mod | sed -e 's/module //'`" | sed -E -e 's/\t(.+ )?"/\t_ "/' | sort | uniq | xargs -0 printf 'package imports\n\nimport (\n%s)\n'
 
-tidy: ## keep go.mod and .github/latest-deps tidy
+tidy: ## keep go.mod and .latest-deps tidy
 	@echo "+ $@"
 	go mod tidy
-	$(IMPORTS) > .github/latest-deps/imports.go
-	go mod tidy -modfile=.github/latest-deps/go.mod
+	$(IMPORTS) > .latest-deps/imports.go
+	go mod tidy -modfile=.latest-deps/go.mod
 .PHONY: check
 
 check-tidy: ## ensure go.mod is tidy
 	@echo "+ $@"
 	go mod tidy -diff
 
-	$(IMPORTS) > .github/latest-deps/imports.check.go
-	diff -u .github/latest-deps/imports.go .github/latest-deps/imports.check.go
-	rm .github/latest-deps/imports.check.go
+	$(IMPORTS) > .latest-deps/imports.check.go
+	diff -u .latest-deps/imports.go .latest-deps/imports.check.go
+	rm .latest-deps/imports.check.go
 
-	go mod tidy -diff -modfile=.github/latest-deps/go.mod
+	go mod tidy -diff -modfile=.latest-deps/go.mod
 .PHONY: check-tidy
 
 build-docker-dev: ## build development image from dev.dockerfile
