@@ -483,8 +483,8 @@ pairedbrackets ./...
 
 [go-img]: https://img.shields.io/github/go-mod/go-version/maratori/pairedbrackets
 [go-url]: /go.mod
-[go-latest-img]: https://img.shields.io/github/go-mod/go-version/maratori/pairedbrackets?filename=.github%2Flatest-deps%2Fgo.mod&label=tested
-[go-latest-url]: /.github/latest-deps/go.mod
+[go-latest-img]: https://img.shields.io/github/go-mod/go-version/maratori/pairedbrackets?filename=.latest-deps%2Fgo.mod&label=tested
+[go-latest-url]: /.latest-deps/go.mod
 [ci-img]: https://github.com/maratori/pairedbrackets/actions/workflows/ci.yml/badge.svg
 [ci-url]: https://github.com/maratori/pairedbrackets/actions/workflows/ci.yml
 [codecov-img]: https://codecov.io/gh/maratori/pairedbrackets/branch/main/graph/badge.svg?token=EGSPoXDeXP
